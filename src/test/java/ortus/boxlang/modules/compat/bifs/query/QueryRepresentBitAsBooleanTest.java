@@ -55,9 +55,9 @@ public class QueryRepresentBitAsBooleanTest extends BaseIntegrationTest {
 
 	// ===================== Default behavior (setting is null) =====================
 
-	@DisplayName( "Lucee default: BIT values are stored as booleans" )
+	@DisplayName( "Lucee default: BIT values are stored as numbers" )
 	@Test
-	public void testLuceeDefaultStoresBitAsBoolean() {
+	public void testLuceeDefaultStoresBitAsNumber() {
 		var previousEngine = moduleRecord.settings.getAsString( ENGINE );
 		try {
 			configureQueryRepresentation( "lucee", null );
@@ -66,7 +66,7 @@ public class QueryRepresentBitAsBooleanTest extends BaseIntegrationTest {
 			    q = queryNew( "flag", "bit", [ [ 1 ], [ 0 ], [ true ], [ false ] ] );
 			       """,
 			    context );
-			assertQueryBitColumn( 1 );
+			assertQueryBitColumn( 0 );
 		} finally {
 			configureQueryRepresentation( previousEngine, null );
 		}

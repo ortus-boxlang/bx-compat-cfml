@@ -391,8 +391,8 @@ import ortus.boxlang.runtime.jdbc.drivers.GenericJDBCDriver;
 	 * Apply the module setting that controls how BIT query values are represented.
 	 *
 	 * The setting `queryRepresentBitAsBoolean` defaults to `null`, in which case it
-	 * falls back to matching the configured engine: Lucee stores BIT values as booleans
-	 * (`true`/`false`), while Adobe stores them as numbers (`1`/`0`). The resolved value is
+	 * falls back to matching the configured engine: Lucee and Adobe store BIT 
+	 * values as numbers (`1`/`0`). The resolved value is
 	 * pushed into the core `GenericJDBCDriver.representBitAsBoolean` static flag.
 	 *
 	 * This is extracted into its own method so it can be exercised directly by tests for
@@ -400,7 +400,7 @@ import ortus.boxlang.runtime.jdbc.drivers.GenericJDBCDriver;
 	 */
 	public function configureQueryRepresentation(){
 		if( isNull( settings.queryRepresentBitAsBoolean ) ) {
-			settings.queryRepresentBitAsBoolean = settings.isLucee;
+			settings.queryRepresentBitAsBoolean = false;
 		}
 
 		if( structKeyExists( GenericJDBCDriver, "representBitAsBoolean" ) ) {
