@@ -406,6 +406,16 @@ import ortus.boxlang.runtime.jdbc.drivers.GenericJDBCDriver;
 		if( structKeyExists( GenericJDBCDriver, "representBitAsBoolean" ) ) {
 			GenericJDBCDriver.representBitAsBoolean = settings.queryRepresentBitAsBoolean;
 		}
+
+		
+		// Adobe upper cases column names when converting a row to a struct, but ONLY for queries created via JDBC
+		if( structKeyExists( Query, "upperCaseColumnNamesInStructForJDBCQueries" ) ) {
+			if( settings.isAdobe ) {
+				Query.upperCaseColumnNamesInStructForJDBCQueries = true;
+			} else {
+				Query.upperCaseColumnNamesInStructForJDBCQueries = false;
+			}
+		}
 	}
 
 	/**
