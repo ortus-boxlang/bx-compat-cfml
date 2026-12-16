@@ -158,7 +158,7 @@ import ortus.boxlang.runtime.jdbc.drivers.GenericJDBCDriver;
 			serverStartEnabled = true,
 			// The server start class path.  Either a dot-delimited path that uses a mapping or an absolute path on disk
 			serverStartPath = "",
-			// Allows you to cfinclude CFC or BX files like CFML does.  
+			// Allows you to cfinclude CFC or BX files like CFML does.
 			allowIncludeClassFiles = true
 		};
 
@@ -346,6 +346,11 @@ import ortus.boxlang.runtime.jdbc.drivers.GenericJDBCDriver;
 				// Ignore any errors while trying to create the WebRequestExecutor, it just means we're not in a web runtime.
 				e.printStackTrace();
 			}
+
+			// Adobe's JSON serialization uses the java.util.Date.toString() format
+			if( val( GetBoxVersionInfo().version ) >= 1.21 ){
+				boxRuntime.getConfiguration().serializationDateTimeMask = "MMMM, dd yyyy hh:mm:ss";
+			}
 		}
 
 		// We don't have a hard dependency on the spreadsheet module, but if it's present, we want to tweak the settings.
@@ -391,7 +396,7 @@ import ortus.boxlang.runtime.jdbc.drivers.GenericJDBCDriver;
 	 * Apply the module setting that controls how BIT query values are represented.
 	 *
 	 * The setting `queryRepresentBitAsBoolean` defaults to `null`, in which case it
-	 * falls back to matching the configured engine: Lucee and Adobe store BIT 
+	 * falls back to matching the configured engine: Lucee and Adobe store BIT
 	 * values as numbers (`1`/`0`). The resolved value is
 	 * pushed into the core `GenericJDBCDriver.representBitAsBoolean` static flag.
 	 *
@@ -407,7 +412,7 @@ import ortus.boxlang.runtime.jdbc.drivers.GenericJDBCDriver;
 			GenericJDBCDriver.representBitAsBoolean = settings.queryRepresentBitAsBoolean;
 		}
 
-		
+
 		// Adobe upper cases column names when converting a row to a struct, but ONLY for queries created via JDBC
 		if( structKeyExists( Query, "upperCaseColumnNamesInStructForJDBCQueries" ) ) {
 			if( settings.isAdobe ) {
