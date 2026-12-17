@@ -349,7 +349,9 @@ import ortus.boxlang.runtime.jdbc.drivers.GenericJDBCDriver;
 
 			// Adobe's JSON serialization uses the java.util.Date.toString() format
 			if( val( GetBoxVersionInfo().version ) >= 1.21 ){
-				boxRuntime.getConfiguration().serializationDateTimeMask = "MMMM, dd yyyy hh:mm:ss";
+				if( isNull( boxRuntime.getConfiguration().serializationDateTimeMask ) ){
+					boxRuntime.getConfiguration().serializationDateTimeMask = "MMMM, dd yyyy HH:mm:ss";
+				}
 			}
 		}
 
